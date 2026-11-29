@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jawad VR Browser</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --card: #1a1d24;
+    --card-hover: #262b36;
+    --text: #f0f2f5;
+    --dim: #9aa0a6;
+    --accent: #2e6bf0;
+    --accent-hover: #407df7;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: radial-gradient(circle at 50% 20%, #151922, var(--bg));
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Cairo", sans-serif;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6vh 24px 48px;
+    text-align: center;
+  }
+  .header {
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0 0 10px;
+    background: linear-gradient(135deg, #ffffff 40%, #7da6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  p.sub {
+    color: var(--dim);
+    font-size: 20px;
+    margin: 0 0 28px;
+  }
+  form {
+    display: flex;
+    max-width: 760px;
+    margin: 0 auto 40px;
+    background: var(--card);
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    padding: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  form:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 8px 36px rgba(46,107,240,0.3);
+  }
+  input[type=search] {
+    flex: 1;
+    font-size: 22px;
+    padding: 14px 22px;
+    border-radius: 26px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    outline: none;
+    direction: auto;
+  }
+  button {
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0 32px;
+    border-radius: 24px;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: var(--accent-hover);
+  }
+  h2 {
+    font-size: 20px;
+    color: var(--dim);
+    font-weight: 600;
+    margin: 32px 0 16px;
+    text-align: right;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .grid a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 18px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .grid a:hover {
+    background: var(--card-hover);
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-2px);
+  }
+  .grid a span {
+    display: block;
+    color: var(--dim);
+    font-size: 15px;
+    font-weight: 400;
+    margin-top: 6px;
+  }
+  footer {
+    color: var(--dim);
+    font-size: 15px;
+    margin-top: 50px;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="header">
+    <h1>Jawad VR</h1>
+    <p class="sub">متصفح الواقع الافتراضي والمكاني السريع</p>
+  </div>
+  <form action="https://www.google.com/search" method="get">
+    <input type="search" name="q" placeholder="ابحث في Google أو اكتب عنوان URL..." autocomplete="off">
+    <button type="submit">بحث</button>
+  </form>
+
+  <h2>روابط سريعة</h2>
+  <div class="grid">
+    <a href="https://www.youtube.com">YouTube<span>مقاطع الفيديو</span></a>
+    <a href="https://ar.wikipedia.org">ويكيبيديا<span>الموسوعة الحرة</span></a>
+    <a href="https://immersive-web.github.io/webxr-samples/">WebXR<span>تجارب الواقع الافتراضي</span></a>
+    <a href="https://itch.io/games/tag-virtual-reality">itch.io VR<span>ألعاب وتجارب VR</span></a>
+    <a href="https://www.twitch.tv">Twitch<span>البث المباشر</span></a>
+    <a href="https://web.whatsapp.com">WhatsApp Web<span>المحادثات</span></a>
+    <a href="https://github.com">GitHub<span>المشاريع والأكواد</span></a>
+    <a href="https://news.google.com">أخبار Google<span>آخر الأخبار</span></a>
+  </div>
+
+  <footer>متصفح Jawad VR مجهز لدعم التصفح المكاني وصفحات WebXR بأعلى سلاسة.</footer>
+</main>
+<script>
+  document.querySelector('form').addEventListener('submit', function (e) {
+    var t = this.q.value.trim();
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(t)) {
+      e.preventDefault();
+      location.href = t;
+    } else if (!/\s/.test(t) && /^[^\s\/]+\.[a-z]{2,}(:\d+)?(\/.*)?$/i.test(t)) {
+      e.preventDefault();
+      location.href = 'https://' + t;
+    }
+  });
+</script>
+</body>
+</html>
